@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Good morning, beautiful girl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Noto+Sans+Khmer:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ffe1ec;--lav:#e8d9ff;--mint:#d6f5e6;--butter:#fff2b3;--berry:#ff5c8a;--ink:#5a2a4a;--white:#fffafc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{font-family:'Fredoka','Noto Sans Khmer',system-ui,sans-serif;color:var(--ink);overflow:hidden;
+background:radial-gradient(circle at 20% 15%,var(--butter) 0 12%,transparent 13%),linear-gradient(160deg,var(--pink),var(--lav) 60%,var(--mint))}
+.cloud{position:fixed;background:#fff;border-radius:999px;opacity:.85;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:55%;height:180%;left:12%;top:-80%}
+.cloud::after{width:40%;height:140%;right:12%;top:-50%}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+main{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.stage{display:none;flex-direction:column;align-items:center;max-width:30rem;width:100%}
+.stage.on{display:flex;animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(16px)}}
+.card{background:var(--white);border:3px solid var(--berry);border-radius:28px;box-shadow:6px 7px 0 var(--berry);padding:26px 22px;width:100%}
+h1{font-weight:600;font-size:clamp(2rem,9vw,3rem);line-height:1.1;margin:0 0 .3em;color:var(--berry)}
+.km{font-family:'Noto Sans Khmer',sans-serif;font-size:1.3rem;margin:0 0 1em}
+p{margin:0}
+.btn{font:inherit;font-weight:600;font-size:1.1rem;color:#fff;background:var(--berry);border:3px solid var(--ink);border-radius:999px;padding:.7em 1.7em;cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn:focus-visible,.sticker:focus-visible,.env:focus-visible,#mute:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.btn.alt{background:#fff;color:var(--ink)}
+.sticker{width:190px;height:190px;border-radius:50%;font-size:6rem;line-height:1;background:var(--butter);border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);cursor:pointer;animation:bounce 1.6s ease-in-out infinite}
+.sticker:active{box-shadow:0 2px 0 var(--ink);transform:translateY(6px)}
+@keyframes bounce{50%{transform:translateY(-12px) rotate(-4deg)}}
+.hint{margin-top:22px;font-size:1rem;opacity:.85}
+.env{font-size:5.5rem;line-height:1;background:none;border:0;cursor:pointer;margin:6px 0;animation:bounce 1.8s ease-in-out infinite}
+.letter{text-align:left;max-height:56vh;overflow:auto}
+.letter p{font-size:1.2rem;line-height:1.55;min-height:9em;white-space:pre-wrap}
+.q{font-weight:600;font-size:clamp(1.7rem,7.5vw,2.4rem);line-height:1.2;color:var(--berry);margin-bottom:22px}
+.row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;min-height:70px}
+.pet{position:fixed;font-size:1.6rem;pointer-events:none;z-index:5;animation:up 5.5s ease-out forwards}
+@keyframes up{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-105vh) rotate(20deg) scale(1.2);opacity:0}}
+.boomheart{position:fixed;left:50%;top:50%;font-size:8rem;line-height:1;z-index:6;pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:boomh 1.2s ease-out forwards}
+@keyframes boomh{0%{transform:translate(-50%,-50%) scale(0);opacity:1}35%{transform:translate(-50%,-50%) scale(1.5)}100%{transform:translate(-50%,-50%) scale(4.5);opacity:0}}
+@keyframes shake{20%{transform:translate(-6px,4px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(4px,3px)}}
+.shake{animation:shake .5s}
+#mute{position:fixed;z-index:8;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:1.4rem;cursor:pointer;box-shadow:0 4px 0 var(--ink);display:none}
+#mute:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.song{margin-top:16px}
+@media (prefers-reduced-motion:reduce){.boomheart,.shake{display:none;animation:none}.cloud,.sticker,.env{animation:none}.pet{display:none}.stage.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="cloud" style="top:8%;width:130px;height:34px;animation-duration:60s"></div>
+<div class="cloud" style="top:30%;width:90px;height:26px;animation-duration:80s;animation-delay:-30s"></div>
+<div class="cloud" style="top:78%;width:150px;height:38px;animation-duration:70s;animation-delay:-10s"></div>
+<button id="mute" aria-label="Mute music" title="Music on/off">🔊</button>
+
+<main>
+  <section class="stage on" id="s0">
+    <button class="sticker" id="wake" aria-label="Tap to open">🧸</button>
+    <p class="hint">Tap the teddy, beautiful girl 🌸<br><span style="font-size:.85rem;opacity:.8">(sound on, please 🎶)</span></p>
+  </section>
+
+  <section class="stage" id="s1">
+    <div class="card">
+      <h1>Good morning, beautiful girl</h1>
+      <p class="km">អរុណសួស្តី</p>
+      <p style="font-size:1.1rem">I made something sweet for you 💗</p>
+      <button class="env" id="env" aria-label="Open the letter">💌</button>
+      <p style="font-size:.95rem;opacity:.8">Tap the letter</p>
+    </div>
+  </section>
+
+  <section class="stage" id="s2">
+    <div class="card letter"><p id="letter"></p></div>
+    <button class="btn" id="next" style="margin-top:22px;display:none">Keep going</button>
+  </section>
+
+  <section class="stage" id="s3">
+    <div class="card">
+      <p class="q" id="q"></p>
+      <div class="row" id="row">
+        <button class="btn" id="yes">Yes 💗</button>
+        <button class="btn alt" id="no">No</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" id="s4">
+    <div class="card">
+      <h1>Yaaay!! 🥹</h1>
+      <p class="km">អរគុណ</p>
+      <p id="yt" style="font-size:1.2rem;line-height:1.6">You just made my whole day, beautiful girl.<br>I’ll message you right now. 💗</p>
+      <div id="player"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ✏️ EDIT THESE
+var FROM = "";
+var LETTER = "Good morning, beautiful girl.\n\nThe first thing I thought about today was your smile.\n\nYou make my ordinary days feel soft and sweet, like strawberry milk and warm sunshine.\n\nI hope you eat something yummy, drink water, and smile at least once because of me.\n\nI’m so happy you exist. 💗";
+var QUESTION = "Beautiful girl, can I be the reason you smile every morning? 💗";
+var YES_TEXT = "";
+var SONG_ID = "S-olElOgbEU"; // YouTube id, plays only when she taps "Play our song"
+
+var $ = function(id){return document.getElementById(id)};
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- SWEET SOUND ENGINE (music box lullaby, loops until the very end) ---------- */
+var AC, master, musicBus, sfxBus, rev, timer, step = 0, nextT = 0, muted = false, songOn = false, started = false;
+var BPM = 84, EIGHTH = 60 / BPM / 2;
+var hz = function(m){return 440 * Math.pow(2, (m - 69) / 12)};
+var CHORDS = [[60,64,67,72],[55,59,62,67],[57,60,64,69],[53,57,60,65]]; // C G Am F
+var ARP = [0,2,1,3,2,1,3,2];
+var MEL = {0:67,2:64,4:67,6:72,8:71,10:67,12:62,14:67,16:69,18:64,20:60,22:64,24:65,26:69,28:72,30:69};
+
+function makeReverb(c){
+  var len = c.sampleRate * 2.8, buf = c.createBuffer(2, len, c.sampleRate);
+  for (var ch = 0; ch < 2; ch++){var d = buf.getChannelData(ch);for (var i = 0; i < len; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 2.6)}
+  var cv = c.createConvolver(); cv.buffer = buf; return cv;
+}
+function audioInit(){
+  if (AC) return;
+  var Ctor = window.AudioContext || window.webkitAudioContext; if (!Ctor) return;
+  AC = new Ctor();
+  master = AC.createGain(); master.gain.value = 0; master.connect(AC.destination);
+  var comp = AC.createDynamicsCompressor(); comp.connect(master);
+  rev = makeReverb(AC); var wet = AC.createGain(); wet.gain.value = .55; rev.connect(wet); wet.connect(comp);
+  musicBus = AC.createGain(); musicBus.gain.value = .5; musicBus.connect(comp); musicBus.connect(rev);
+  sfxBus = AC.createGain(); sfxBus.gain.value = .6; sfxBus.connect(comp); sfxBus.connect(rev);
+  master.gain.setTargetAtTime(.5, AC.currentTime, .8);
+}
+function bell(bus, f, t, vol, dur){
+  var o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain();
+  o.type = 'sine'; o.frequency.value = f; o2.type = 'triangle'; o2.frequency.value = f * 2;
+  var g2 = AC.createGain(); g2.gain.value = .22;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008);
+  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(bus);
+  o.start(t); o2.start(t); o.stop(t + dur + .05); o2.stop(t + dur + .05);
+}
+function pad(f, t, dur, vol){
+  [0, 5].forEach(function(dt){
+    var o = AC.createOscillator(), g = AC.createGain(), lp = AC.createBiquadFilter();
+    o.type = 'sine'; o.frequency.value = f; o.detune.value = dt; lp.type = 'lowpass'; lp.frequency.value = 900;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * .4);
+    g.gain.linearRampToValueAtTime(0, t + dur);
+    o.connect(lp); lp.connect(g); g.connect(musicBus); o.start(t); o.stop(t + dur + .1);
+  });
+}
+function schedule(){
+  if (!AC) return;
+  while (nextT < AC.currentTime + .5){
+    var s = step % 32, bar = Math.floor(s / 8), ch = CHORDS[bar], i = s % 8;
+    var a = ch[ARP[i] % 4] + 12;
+    bell(musicBus, hz(a), nextT, i === 0 ? .12 : .08, 1.4);
+    if (MEL[s]) bell(musicBus, hz(MEL[s] + 12), nextT, .2, 1.8);
+    if (i === 0){pad(hz(ch[0] - 12), nextT, EIGHTH * 8 + .6, .09); pad(hz(ch[2]), nextT, EIGHTH * 8 + .6, .035)}
+    nextT += EIGHTH; step++;
+  }
+}
+function musicStart(){
+  if (started) return; started = true; audioInit(); if (!AC) return;
+  if (AC.state === 'suspended') AC.resume();
+  nextT = AC.currentTime + .15; schedule(); timer = setInterval(schedule, 120);
+  $('mute').style.display = 'block';
+}
+function duck(on){ if (!AC || muted) return; master.gain.setTargetAtTime(on ? .07 : .5, AC.currentTime, .5) }
+function setMute(m){
+  muted = m; $('mute').textContent = m ? '🔇' : '🔊'; $('mute').setAttribute('aria-label', m ? 'Unmute music' : 'Mute music');
+  if (AC) master.gain.setTargetAtTime(m ? 0 : (songOn ? .07 : .5), AC.currentTime, .25);
+}
+$('mute').onclick = function(){setMute(!muted)};
+document.addEventListener('visibilitychange', function(){
+  if (!AC) return;
+  if (document.hidden) AC.suspend(); else { AC.resume(); nextT = Math.max(nextT, AC.currentTime + .1) }
+});
+
+/* little sound effects */
+function sfx(kind){
+  if (!AC || muted) return; var t = AC.currentTime;
+  if (kind === 'tap'){[84, 91].forEach(function(m, i){bell(sfxBus, hz(m), t + i * .07, .16, 1.2)})}
+  if (kind === 'open'){[72, 76, 79, 84, 88].forEach(function(m, i){bell(sfxBus, hz(m), t + i * .09, .15, 1.8)})}
+  if (kind === 'type'){bell(sfxBus, hz(96 + Math.floor(Math.random() * 4) * 2), t, .035, .25)}
+  if (kind === 'boing'){
+    var o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(900, t + .12);
+    g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .2);
+    o.connect(g); g.connect(sfxBus); o.start(t); o.stop(t + .25);
+  }
+  if (kind === 'yes'){
+    [0, .32].forEach(function(d){ // soft heartbeat
+      var o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine';
+      o.frequency.setValueAtTime(150, t + d); o.frequency.exponentialRampToValueAtTime(50, t + d + .4);
+      g.gain.setValueAtTime(.55, t + d); g.gain.exponentialRampToValueAtTime(.001, t + d + .55);
+      o.connect(g); g.connect(sfxBus); o.start(t + d); o.stop(t + d + .6);
+    });
+    [72, 76, 79, 84, 88, 91, 96].forEach(function(m, i){bell(sfxBus, hz(m), t + .7 + i * .12, .16, 2.6)});
+    [48, 55, 60, 64, 67].forEach(function(m){pad(hz(m), t + .6, 9, .07)}); // warm held chord
+  }
+}
+
+/* ---------- visuals ---------- */
+function go(n){document.querySelectorAll('.stage').forEach(function(e){e.classList.remove('on')});$('s'+n).classList.add('on')}
+function pets(n){
+  if(reduce)return;
+  var ic=['🩷','💗','🌸','🍓','✨','🌷'];
+  for(var k=0;k<n;k++)(function(k){setTimeout(function(){
+    var h=document.createElement('span');h.className='pet';
+    h.textContent=ic[Math.floor(Math.random()*ic.length)];
+    h.style.left=(Math.random()*92+2)+'%';h.style.bottom='-30px';
+    h.style.animationDuration=(4+Math.random()*3)+'s';
+    document.body.appendChild(h);setTimeout(function(){h.remove()},7500);
+  },k*170)})(k);
+}
+function type(el,text,done){
+  if(reduce){el.textContent=text;if(done)done();return}
+  el.textContent='';var i=0;
+  (function t(){el.textContent=text.slice(0,++i);
+    if(i%3===0&&text[i-1]!==' '&&text[i-1]!=='\n')sfx('type');
+    if(i<text.length)setTimeout(t,text[i-1]==='\n'?350:42);else if(done)done()})();
+}
+
+$('wake').onclick=function(){
+  musicStart(); sfx('open');
+  go(1);pets(12);setInterval(function(){pets(1)},1300);
+};
+function openLetter(){
+  sfx('tap'); go(2);$('next').style.display='none';
+  type($('letter'),LETTER+(FROM?'\n\n— '+FROM:''),function(){$('next').style.display='inline-block'})
+}
+$('env').onclick=openLetter;
+$('next').onclick=function(){sfx('tap');go(3);$('q').textContent=QUESTION};
+
+var tries=0;
+function dodge(e){
+  if(e)e.preventDefault();
+  tries++;var b=$('no');sfx('boing');
+  if(tries>=6){b.style.display='none';$('q').textContent='Okay, only one answer left 😄💗';return}
+  var x=(Math.random()-.5)*Math.min(240,innerWidth-140),y=(Math.random()-.5)*140;
+  b.style.transition='transform .25s';b.style.transform='translate('+x+'px,'+y+'px)';
+}
+$('no').addEventListener('mouseenter',dodge);
+$('no').addEventListener('touchstart',dodge,{passive:false});
+$('no').addEventListener('click',dodge);
+
+$('yes').onclick=function(){
+  sfx('yes');
+  var m=document.querySelector('main');m.classList.add('shake');setTimeout(function(){m.classList.remove('shake')},600);
+  var h=document.createElement('div');h.className='boomheart';h.textContent='💗';document.body.appendChild(h);setTimeout(function(){h.remove()},1300);
+  go(4);if(YES_TEXT)$('yt').textContent=YES_TEXT;pets(60);setTimeout(playSong,1800);
+};
+
+function playSong(){
+  songOn=true;duck(true);
+  $('player').innerHTML='<iframe src="https://www.youtube.com/embed/'+SONG_ID+'?autoplay=1&playsinline=1&rel=0" width="100%" height="190" style="border:0;border-radius:16px;margin-top:6px" allow="autoplay; encrypted-media" allowfullscreen title="Our song"></iframe>';
+}
+</script>
+</body>
+</html>
