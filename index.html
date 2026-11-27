@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Good morning, beautiful girl</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Noto+Sans+Khmer:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Noto+Sans+Khmer:wght@500&family=Quicksand:wght@500;700&family=Playfair+Display:wght@500;700&family=Dancing+Script:wght@500;700&family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#ffe1ec;--lav:#e8d9ff;--mint:#d6f5e6;--butter:#fff2b3;--berry:#ff5c8a;--ink:#5a2a4a;--white:#fffafc;
+:root{--pink:#ffe1ec;--lav:#e8d9ff;--mint:#d6f5e6;--butter:#fff2b3;--berry:#ff5c8a;--ink:#5a2a4a;--white:#fffafc;--sun:#fff2b3;--b1:#ffe1ec;--b2:#e8d9ff;--b3:#d6f5e6;--out:#5a2a4a;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
 html,body{height:100%;margin:0}
-body{font-family:'Fredoka','Noto Sans Khmer',system-ui,sans-serif;color:var(--ink);overflow:hidden;
-background:radial-gradient(circle at 20% 15%,var(--butter) 0 12%,transparent 13%),linear-gradient(160deg,var(--pink),var(--lav) 60%,var(--mint))}
+body{font-family:var(--f,'Fredoka'),'Noto Sans Khmer',system-ui,sans-serif;color:var(--ink);overflow:hidden;
+background:radial-gradient(circle at 20% 15%,var(--sun) 0 12%,transparent 13%),linear-gradient(160deg,var(--b1),var(--b2) 60%,var(--b3))}
 .cloud{position:fixed;background:#fff;border-radius:999px;opacity:.85;animation:drift linear infinite}
 .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
 .cloud::before{width:55%;height:180%;left:12%;top:-80%}
@@ -48,7 +48,63 @@ p{margin:0}
 .shake{animation:shake .5s}
 #mute{position:fixed;z-index:8;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:1.4rem;cursor:pointer;box-shadow:0 4px 0 var(--ink);display:none}
 #mute:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.song{margin-top:16px}
+body:has(#picker.open) main{padding-bottom:210px}
+#musicBtn{position:fixed;z-index:8;right:72px;top:calc(env(safe-area-inset-top,0px) + 12px);width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:1.4rem;cursor:pointer;box-shadow:0 4px 0 var(--ink);display:none}
+#musicBtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+#picker{position:fixed;z-index:7;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);display:none;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px;background:rgba(255,250,252,.94);border:3px solid var(--berry);border-radius:22px}
+#picker.open{display:flex;max-height:38vh;overflow:auto}
+#picker button{font:inherit;font-size:.85rem;font-weight:500;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:.4em .9em;cursor:pointer}
+#picker button.on{background:var(--berry);color:#fff}
+.hint{color:var(--out)}
+html[data-theme=sunrise]{--berry:#ff7a45;--sun:#fff0a8;--b1:#ffd6a5;--b2:#ffb3c1;--b3:#c9b6ff;--ink:#5a2a2a;--out:#5a2a2a}
+html[data-theme=night]{--berry:#a58bff;--sun:#f3f0ff;--b1:#1b1740;--b2:#2e2a6e;--b3:#4b3f8f;--out:#f1ecff}
+html[data-theme=night] body,html[data-theme=rose] body,html[data-theme=aurora] body{background:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(2px 2px at 85% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 10% 80%,#fff,transparent),radial-gradient(circle at 20% 15%,var(--sun) 0 8%,transparent 9%),linear-gradient(160deg,var(--b1),var(--b2) 60%,var(--b3))}
+html[data-theme=night] .cloud,html[data-theme=rose] .cloud,html[data-theme=aurora] .cloud{opacity:.12}
+html[data-theme=garden]{--berry:#2fa56f;--sun:#fff7b0;--b1:#d9f7e4;--b2:#fff3c4;--b3:#ffd9e6;--ink:#2a4a3a;--out:#2a4a3a}
+html[data-theme=lav]{--berry:#8e63e6;--sun:#ffffff;--b1:#efe3ff;--b2:#d8ecff;--b3:#ffe3f3;--ink:#3d2a5a;--out:#3d2a5a}
+html[data-theme=peach]{--berry:#ff7a59;--sun:#fff3c4;--b1:#ffe5d0;--b2:#ffd1dc;--b3:#fff3c4;--ink:#5a3a2a;--out:#5a3a2a}
+html[data-theme=ocean]{--berry:#2a8fe0;--sun:#fff6c2;--b1:#c9ecff;--b2:#bde0fe;--b3:#d6f5e6;--ink:#1f3f5a;--out:#1f3f5a}
+html[data-theme=berry]{--berry:#e63950;--sun:#ffffff;--b1:#ffd6dc;--b2:#ffb8c6;--b3:#fff0f3;--ink:#5a1f2a;--out:#5a1f2a}
+html[data-theme=rainbow]{--berry:#ff5c8a;--sun:#ffffff;--ink:#5a2a4a}
+html[data-theme=rainbow] body{background:radial-gradient(circle at 20% 15%,var(--sun) 0 12%,transparent 13%),linear-gradient(160deg,#ffd6e8,#fff3b0 30%,#d6f5e6 55%,#c8f2ff 78%,#e8d9ff)}
+html[data-theme=candy]{--berry:#ff4fa3;--sun:#ffffff;--b1:#ffd1f0;--b2:#c7f0ff;--b3:#fff7b8;--ink:#5a2a5a;--out:#5a2a5a}
+html[data-theme=rose]{--berry:#ff6fae;--sun:#ffd6e8;--b1:#2a0f2e;--b2:#4a1a4f;--b3:#7a2a63;--out:#ffe8f3}
+html[data-theme=aurora]{--berry:#0f9d8a;--sun:#d7fff5;--b1:#0b1f2e;--b2:#0f4c5c;--b3:#2a7f7a;--out:#e6fffb}
+html[data-theme=cotton]{--berry:#4f9dff;--sun:#ffffff;--b1:#eaf4ff;--b2:#f5ecff;--b3:#ffeef6;--ink:#2a3a5a;--out:#2a3a5a}
+html[data-theme=lemon]{--berry:#e08e00;--sun:#ffffff;--b1:#fff9c4;--b2:#ffe8a3;--b3:#ffd9e6;--ink:#5a4a1a;--out:#5a4a1a}
+html[data-theme=matcha]{--berry:#5f9a3a;--sun:#fffbd0;--b1:#eaf5d8;--b2:#f7f0d8;--b3:#dff3ea;--ink:#3a4a2a;--out:#3a4a2a}
+html[data-theme=sunset]{--berry:#d6336c;--sun:#fff0b8;--b1:#ff9a8b;--b2:#ff6a88;--b3:#7b4397;--ink:#4a1f3a;--out:#ffffff}
+#picker [data-g]{display:none}
+#picker[data-tab=music] [data-g=music],#picker[data-tab=bg] [data-g=bg],#picker[data-tab=fx] [data-g=fx],#picker[data-tab=card] [data-g=card],#picker[data-tab=font] [data-g=font],#picker[data-tab=words] [data-g=words]{display:inline-block}
+.fx{position:fixed;top:-40px;pointer-events:none;z-index:1;animation:fall linear forwards}
+.fx.up{top:auto;bottom:-40px;animation-name:rise}
+@keyframes fall{to{transform:translate(40px,115vh) rotate(360deg)}}
+@keyframes rise{to{transform:translate(-30px,-115vh) rotate(25deg)}}
+html[data-card=glass] .card{background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(60,30,60,.2);border-radius:32px;color:var(--out)}
+html[data-card=glass] h1,html[data-card=glass] .q{color:var(--out)}
+html[data-card=glass] .btn,html[data-card=soft] .btn{border:0;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+html[data-card=glass] .btn.alt,html[data-card=soft] .btn.alt{background:rgba(255,255,255,.9)}
+html[data-card=glass] .sticker,html[data-card=soft] .sticker{border:0;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+html[data-card=soft] .card{border:0;box-shadow:0 14px 44px rgba(0,0,0,.16);border-radius:34px}
+html[data-card=neon] .card{background:rgba(20,10,40,.74);color:#fff;border:2px solid var(--berry);box-shadow:0 0 22px var(--berry),inset 0 0 18px rgba(255,255,255,.08)}
+html[data-card=neon] h1,html[data-card=neon] .q{color:#fff;text-shadow:0 0 14px var(--berry)}
+html[data-card=neon] .btn{border-color:#fff;box-shadow:0 0 16px var(--berry)}
+@media (prefers-reduced-motion:reduce){.fx{display:none}}
+#prog{position:fixed;z-index:8;left:14px;top:calc(env(safe-area-inset-top,0px) + 22px);font-size:.85rem;font-weight:600;color:var(--ink);background:rgba(255,255,255,.7);padding:.25em .8em;border-radius:999px;display:none}
+.bub{margin-top:16px;font-size:1.15rem;line-height:1.5;min-height:3.2em}
+.opt{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.opt .btn{font-size:1rem;padding:.6em 1.2em}
+.moods{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mood{font-size:2.4rem;background:#fff;border:2px solid var(--berry);border-radius:20px;padding:.2em .35em;cursor:pointer}
+.mood:active{transform:scale(.92)}
+.deck{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
+.fc{height:96px;font-size:2.4rem;border-radius:18px;border:3px solid var(--berry);background:var(--butter);cursor:pointer}
+.gbox{font-size:6rem;line-height:1;background:none;border:0;cursor:pointer;animation:bounce 1.6s ease-in-out infinite}
+.stars{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.st{font-size:2.6rem;background:none;border:0;cursor:pointer}
+.ga{position:relative;height:44vh;overflow:hidden;border-radius:18px;background:rgba(255,255,255,.25)}
+.gh{position:absolute;bottom:-50px;font-size:2.4rem;line-height:1;background:none;border:0;cursor:pointer;animation:rise2 5s linear forwards}
+@keyframes rise2{to{transform:translateY(-52vh)}}
 @media (prefers-reduced-motion:reduce){.boomheart,.shake{display:none;animation:none}.cloud,.sticker,.env{animation:none}.pet{display:none}.stage.on{animation:none}}
 </style>
 </head>
@@ -57,16 +113,19 @@ p{margin:0}
 <div class="cloud" style="top:30%;width:90px;height:26px;animation-duration:80s;animation-delay:-30s"></div>
 <div class="cloud" style="top:78%;width:150px;height:38px;animation-duration:70s;animation-delay:-10s"></div>
 <button id="mute" aria-label="Mute music" title="Music on/off">🔊</button>
+<button id="musicBtn" aria-label="Choose music" title="Choose music">🎵</button>
+<div id="picker" role="group" aria-label="Choose your music"></div>
+<div id="prog"></div>
 
 <main>
   <section class="stage on" id="s0">
     <button class="sticker" id="wake" aria-label="Tap to open">🧸</button>
-    <p class="hint">Tap the teddy, beautiful girl 🌸<br><span style="font-size:.85rem;opacity:.8">(sound on, please 🎶)</span></p>
+    <p class="hint">Tap the teddy, beautiful girl 🌸<br><span style="font-size:.85rem;opacity:.8">(sound on, please 🎶 you can pick your own music!)</span></p>
   </section>
 
   <section class="stage" id="s1">
     <div class="card">
-      <h1>Good morning, beautiful girl</h1>
+      <h1 id="hd">Good morning, beautiful girl</h1>
       <p class="km">អរុណសួស្តី</p>
       <p style="font-size:1.1rem">I made something sweet for you 💗</p>
       <button class="env" id="env" aria-label="Open the letter">💌</button>
@@ -105,6 +164,9 @@ var FROM = "";
 var LETTER = "Good morning, beautiful girl.\n\nThe first thing I thought about today was your smile.\n\nYou make my ordinary days feel soft and sweet, like strawberry milk and warm sunshine.\n\nI hope you eat something yummy, drink water, and smile at least once because of me.\n\nI’m so happy you exist. 💗";
 var QUESTION = "Beautiful girl, can I be the reason you smile every morning? 💗";
 var YES_TEXT = "";
+var START_DATE = ''; // optional, e.g. '2026-02-14' adds an "Our days" page
+var START_LABEL = 'days of you making my life sweeter 💗';
+var REASONS = ['Your smile makes my whole day brighter ☀️','You are kind to everyone around you 🌷','When you laugh, my world gets softer 🥹','You make ordinary moments feel special ✨','You are beautiful inside and out 💗','You stay strong even when you are tired 💪','Talking to you feels like home 🏡','You are the best part of my day 🍓'];
 var SONG_ID = "S-olElOgbEU"; // YouTube id, plays only when she taps "Play our song"
 
 var $ = function(id){return document.getElementById(id)};
@@ -112,11 +174,23 @@ var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- SWEET SOUND ENGINE (music box lullaby, loops until the very end) ---------- */
 var AC, master, musicBus, sfxBus, rev, timer, step = 0, nextT = 0, muted = false, songOn = false, started = false;
-var BPM = 84, EIGHTH = 60 / BPM / 2;
+var T, EIGHTH = .43, rainSrc, birdT;
 var hz = function(m){return 440 * Math.pow(2, (m - 69) / 12)};
-var CHORDS = [[60,64,67,72],[55,59,62,67],[57,60,64,69],[53,57,60,65]]; // C G Am F
-var ARP = [0,2,1,3,2,1,3,2];
-var MEL = {0:67,2:64,4:67,6:72,8:71,10:67,12:62,14:67,16:69,18:64,20:60,22:64,24:65,26:69,28:72,30:69};
+var TRACKS = [
+{n:'Sunny Morning',e:'☀️',bpm:84,ch:[[60,64,67,72],[55,59,62,67],[57,60,64,69],[53,57,60,65]],arp:[0,2,1,3,2,1,3,2],mel:{0:67,2:64,4:67,6:72,8:71,10:67,12:62,14:67,16:69,18:64,20:60,22:64,24:65,26:69,28:72,30:69},d1:1.4,d2:1.8,v1:.08,v2:.2,pv:.09},
+{n:'Music Box',e:'🧸',bpm:70,ch:[[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]],arp:[0,1,2,3,2,1,2,1],mel:{0:64,3:62,4:60,6:62,8:64,11:67,12:64,16:65,19:64,20:62,22:60,24:62,27:59,28:60,30:55},d1:2.2,d2:2.8,v1:.07,v2:.17,pv:.09},
+{n:'Dreamy Night',e:'🌙',bpm:58,ch:[[57,60,64,69],[53,57,60,65],[60,64,67,72],[55,59,62,67]],arp:[0,1,2,3,2,3,2,1],mel:{0:64,4:60,8:65,12:64,16:67,20:64,24:62,28:60},d1:2.6,d2:3.4,v1:.06,v2:.14,pv:.15},
+{n:'Soft Piano',e:'🌸',bpm:76,ch:[[53,57,60,65],[55,59,62,67],[52,55,59,64],[57,60,64,69]],arp:[0,1,2,1,3,1,2,1],mel:{0:60,2:64,4:65,6:64,8:62,10:67,12:71,14:67,16:59,18:64,20:67,22:64,24:60,26:64,28:69,30:64},d1:1.8,d2:2.4,v1:.07,v2:.18,pv:.1},
+{n:'Playful',e:'🍓',bpm:104,ch:[[60,64,67,72],[53,57,60,65],[55,59,62,67],[60,64,67,72]],arp:[0,2,1,2,3,2,1,2],mel:{0:67,1:67,2:69,4:72,6:69,8:65,10:67,12:69,14:65,16:67,18:71,20:74,22:71,24:72,26:67,28:64,30:60},d1:.7,d2:1,v1:.07,v2:.18,pv:.05},
+{n:'Rainy Cozy',e:'🌧️',bpm:62,ch:[[50,53,57,62],[58,62,65,70],[53,57,60,65],[48,52,55,60]],arp:[0,2,3,2,1,2,3,2],mel:{0:65,6:62,8:62,14:58,16:60,22:65,24:64,28:60},d1:2.2,d2:3,v1:.06,v2:.15,pv:.13,rain:1},
+{n:'Ocean Waves',e:'🌊',bpm:56,ch:[[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]],arp:[0,1,2,3,2,1,2,1],mel:{0:64,12:67,16:65,28:62},d1:2.6,d2:3.2,v1:.04,v2:.12,pv:.14,rain:2},
+{n:'Morning Birds',e:'🐦',bpm:80,ch:[[60,64,67,72],[53,57,60,65],[60,64,67,72],[55,59,62,67]],arp:[0,2,1,3,2,1,3,2],mel:{0:67,6:72,8:69,14:65,16:67,22:72,24:71,30:67},d1:1.6,d2:2,v1:.05,v2:.14,pv:.08,rain:3},
+{n:'Magic Sparkle',e:'✨',bpm:96,ch:[[57,60,64,69],[53,57,60,65],[60,64,67,72],[55,59,62,67]],arp:[0,1,2,3,3,2,1,0],mel:{0:72,3:76,6:79,8:77,11:74,14:72,16:76,19:79,22:84,24:79,27:76,30:72},d1:.9,d2:1.4,v1:.06,v2:.12,pv:.06},
+{n:'Lo-fi Chill',e:'☕',bpm:70,ch:[[50,53,57,60],[55,59,62,65],[60,64,67,71],[57,60,64,67]],arp:[0,2,3,2,1,3,2,1],mel:{0:65,3:62,6:64,8:67,11:65,14:62,16:64,19:60,22:62,24:65,27:64,30:60},d1:1.2,d2:1.6,v1:.07,v2:.16,pv:.12},
+{n:'Romantic',e:'💞',bpm:66,ch:[[60,64,67,72],[52,55,59,64],[53,57,60,65],[55,59,62,67]],arp:[0,1,2,3,2,1,3,2],mel:{0:67,4:71,8:72,12:71,16:69,20:72,24:74,28:71,30:67},d1:2,d2:2.6,v1:.06,v2:.17,pv:.12}
+];
+
+
 
 function makeReverb(c){
   var len = c.sampleRate * 2.8, buf = c.createBuffer(2, len, c.sampleRate);
@@ -155,19 +229,19 @@ function pad(f, t, dur, vol){
 function schedule(){
   if (!AC) return;
   while (nextT < AC.currentTime + .5){
-    var s = step % 32, bar = Math.floor(s / 8), ch = CHORDS[bar], i = s % 8;
-    var a = ch[ARP[i] % 4] + 12;
-    bell(musicBus, hz(a), nextT, i === 0 ? .12 : .08, 1.4);
-    if (MEL[s]) bell(musicBus, hz(MEL[s] + 12), nextT, .2, 1.8);
-    if (i === 0){pad(hz(ch[0] - 12), nextT, EIGHTH * 8 + .6, .09); pad(hz(ch[2]), nextT, EIGHTH * 8 + .6, .035)}
+    var s = step % 32, bar = Math.floor(s / 8), ch = T.ch[bar], i = s % 8;
+    var a = ch[T.arp[i] % 4] + 12;
+    bell(musicBus, hz(a), nextT, i === 0 ? T.v1 * 1.5 : T.v1, T.d1);
+    if (T.mel[s]) bell(musicBus, hz(T.mel[s] + 12), nextT, T.v2, T.d2);
+    if (i === 0){pad(hz(ch[0] - 12), nextT, EIGHTH * 8 + .6, T.pv); pad(hz(ch[2]), nextT, EIGHTH * 8 + .6, T.pv * .4)}
     nextT += EIGHTH; step++;
   }
 }
 function musicStart(){
   if (started) return; started = true; audioInit(); if (!AC) return;
   if (AC.state === 'suspended') AC.resume();
-  nextT = AC.currentTime + .15; schedule(); timer = setInterval(schedule, 120);
-  $('mute').style.display = 'block';
+  rain(T.rain); nextT = AC.currentTime + .15; schedule(); timer = setInterval(schedule, 120);
+  $('mute').style.display = 'block'; $('musicBtn').style.display = 'block';
 }
 function duck(on){ if (!AC || muted) return; master.gain.setTargetAtTime(on ? .07 : .5, AC.currentTime, .5) }
 function setMute(m){
@@ -226,7 +300,7 @@ function type(el,text,done){
 }
 
 $('wake').onclick=function(){
-  musicStart(); sfx('open');
+  musicStart(); sfx('open'); $('picker').classList.add('open');effect(1);
   go(1);pets(12);setInterval(function(){pets(1)},1300);
 };
 function openLetter(){
@@ -234,7 +308,106 @@ function openLetter(){
   type($('letter'),LETTER+(FROM?'\n\n— '+FROM:''),function(){$('next').style.display='inline-block'})
 }
 $('env').onclick=openLetter;
-$('next').onclick=function(){sfx('tap');go(3);$('q').textContent=QUESTION};
+$('next').onclick=flow;
+
+function rain(on){
+  if(!AC)return;
+  clearInterval(birdT);if(rainSrc){try{rainSrc.stop()}catch(e){}rainSrc=null}
+  if(!on)return;if(on===3){birds();return}
+  var len=AC.sampleRate*2,b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+  var s=AC.createBufferSource();s.buffer=b;s.loop=true;
+  var f=AC.createBiquadFilter();f.type=on===2?'lowpass':'bandpass';f.frequency.value=on===2?500:3200;f.Q.value=.5;
+  var g=AC.createGain();g.gain.value=on===2?.08:.06;if(on===2){var l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=.11;lg.gain.value=.05;l.connect(lg);lg.connect(g.gain);l.start()}
+  s.connect(f);f.connect(g);g.connect(musicBus);s.start();rainSrc=s;
+}
+function birds(){birdT=setInterval(function(){if(!AC||muted)return;var t=AC.currentTime,n=2+Math.floor(Math.random()*3),b=2400+Math.random()*1800;for(var i=0;i<n;i++){var o=AC.createOscillator(),g=AC.createGain(),s=t+i*.11;o.type='sine';o.frequency.setValueAtTime(b,s);o.frequency.exponentialRampToValueAtTime(b*(1.2+Math.random()*.5),s+.07);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.04,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+.09);o.connect(g);g.connect(sfxBus);o.start(s);o.stop(s+.12)}},1700)}
+function pick(i){
+  T=TRACKS[i];EIGHTH=60/T.bpm/2;step=0;
+  if(AC){nextT=AC.currentTime+.2;rain(T.rain)}
+  document.querySelectorAll('#picker .t').forEach(function(b,k){b.classList.toggle('on',k===i)});
+}
+var pk=$('picker');
+TRACKS.forEach(function(t,i){var b=document.createElement('button');b.className='t';b.dataset.g='music';b.textContent=t.e+' '+t.n;b.onclick=function(){musicStart();pick(i);sfx('tap')};pk.appendChild(b)});
+var THEMES=[{k:'pink',n:'Pink Clouds',e:'🌸',h:'Good morning, beautiful girl'},{k:'sunrise',n:'Sunrise',e:'🌅',h:'Good morning, sunshine'},{k:'night',n:'Starry Night',e:'🌌',h:'Hello, my star'},{k:'garden',n:'Mint Garden',e:'🌿',h:'Good morning, my flower'},{k:'lav',n:'Lavender Dream',e:'🫧',h:'Good morning, my love'},{k:'peach',n:'Peach Pie',e:'🍑',h:'Good morning, sweetheart'},{k:'ocean',n:'Ocean Breeze',e:'🌊',h:'Good morning, my sea'},{k:'berry',n:'Strawberry',e:'🍓',h:'Good morning, my strawberry'},{k:'rainbow',n:'Rainbow',e:'🌈',h:'Good morning, happy girl'},{k:'candy',n:'Candy Pop',e:'🍬',h:'Hi, sweet girl'},{k:'rose',n:'Midnight Rose',e:'🌹',h:'Hello, my rose'},{k:'aurora',n:'Aurora',e:'🌠',h:'Hello, my dream'},{k:'cotton',n:'Cotton Cloud',e:'☁️',h:'Good morning, my cloud'},{k:'lemon',n:'Lemon Sun',e:'🍋',h:'Good morning, my sunshine'},{k:'matcha',n:'Matcha',e:'🍵',h:'Good morning, cutie'},{k:'sunset',n:'Sunset',e:'🌇',h:'Good evening, my heart'}];
+function theme(i){var t=THEMES[i];document.documentElement.setAttribute('data-theme',t.k);$('hd').textContent=t.h;document.querySelectorAll('#picker .th').forEach(function(b,k){b.classList.toggle('on',k===i)})}
+function lab(txt){var d=document.createElement('div');d.style.cssText='width:100%;text-align:center;font-size:.8rem;color:#5a2a4a;opacity:.8';d.textContent=txt;return d}
+var TABS=[['music','🎶 Music'],['bg','🎨 Background'],['fx','✨ Effects'],['card','🪟 Card'],['font','🔤 Font'],['words','💌 Words']];
+var tb=document.createElement('div');tb.style.cssText='width:100%;display:flex;gap:6px;justify-content:center;flex-wrap:wrap';
+TABS.forEach(function(t){var b=document.createElement('button');b.className='tabb';b.dataset.t=t[0];b.textContent=t[1];b.onclick=function(){tab(t[0])};tb.appendChild(b)});
+pk.insertBefore(tb,pk.firstChild);
+function tab(g){pk.dataset.tab=g;document.querySelectorAll('.tabb').forEach(function(b){b.classList.toggle('on',b.dataset.t===g)})}
+tab('music');
+
+THEMES.forEach(function(t,i){var b=document.createElement('button');b.className='th';b.dataset.g='bg';b.textContent=t.e+' '+t.n;b.onclick=function(){theme(i);sfx('tap')};pk.appendChild(b)});
+var FX=[{n:'Off',e:'🚫'},{n:'Petals',e:'🌸',c:['🌸','🌺','🌷'],d:0},{n:'Snow',e:'❄️',c:['❄️','❅','✦'],d:0},{n:'Bubbles',e:'🫧',c:['🫧','○'],d:1},{n:'Stars',e:'✨',c:['✨','⭐','🌟'],d:1},{n:'Butterflies',e:'🦋',c:['🦋','🦋','🌼'],d:1},{n:'Confetti',e:'🎉',c:['🎊','🎉','✨'],d:0},{n:'Hearts',e:'💗',c:['💗','🩷','💖','💕'],d:1}],fxT;
+function mark(g,i){document.querySelectorAll('.c-'+g).forEach(function(b,k){b.classList.toggle('on',k===i)})}
+function chips(g,list,fn,lbl){list.forEach(function(x,i){var b=document.createElement('button');b.dataset.g=g;b.className='c-'+g;b.textContent=lbl(x);b.onclick=function(){fn(i);sfx('tap')};pk.appendChild(b)})}
+function effect(i){clearInterval(fxT);mark('fx',i);var e=FX[i];if(reduce||!e.c)return;fxT=setInterval(function(){var s=document.createElement('span');s.className='fx'+(e.d?' up':'');s.textContent=e.c[Math.floor(Math.random()*e.c.length)];s.style.left=Math.random()*96+'%';s.style.fontSize=(14+Math.random()*20)+'px';s.style.opacity=.5+Math.random()*.5;s.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(s);setTimeout(function(){s.remove()},14000)},450)}
+var CARDS=[{k:'glass',n:'Glass',e:'🪟'},{k:'soft',n:'Soft',e:'☁️'},{k:'neon',n:'Neon',e:'💡'},{k:'cartoon',n:'Cartoon',e:'🧸'}];
+function card(i){document.documentElement.setAttribute('data-card',CARDS[i].k);mark('card',i)}
+var FONTS=[{n:'Cute',f:'Fredoka'},{n:'Clean',f:'Quicksand'},{n:'Elegant',f:'Playfair Display'},{n:'Script',f:'Dancing Script'},{n:'Bubbly',f:'Baloo 2'}];
+function font(i){document.documentElement.style.setProperty('--f','\x27'+FONTS[i].f+'\x27');mark('font',i)}
+var WORDS=[{n:'Sweet',e:'🌸',l:LETTER,q:QUESTION},{n:'Romantic',e:'💞',l:'Good morning, my love.\n\nBefore the sun even woke up, you were already in my heart.\n\nEvery little thing about you, your smile, your laugh, your kindness, makes my world feel warmer.\n\nI hope today is gentle with you, and I hope you feel how much you are loved.\n\nYou are my favorite hello. 💗',q:'My love, will you let me love you every single morning? 💗'},{n:'Cute & funny',e:'🍓',l:'Good morning, cutie!\n\nBreaking news: you are officially the most adorable person in the whole wide world. 🗞️\n\nSide effects of knowing you may include smiling at my phone like a goofy person.\n\nPlease remember to drink water, eat breakfast, and stay your amazing self.\n\nI’m so lucky to have you. 🍓',q:'Cutie, can I be your favorite person to text every morning? 🍓'}];
+function words(i){LETTER=WORDS[i].l;QUESTION=WORDS[i].q;mark('words',i)}
+chips('fx',FX,effect,function(x){return x.e+' '+x.n});
+chips('card',CARDS,card,function(x){return x.e+' '+x.n});
+chips('font',FONTS,font,function(x){return 'Aa '+x.n});
+chips('words',WORDS,words,function(x){return x.e+' '+x.n});
+theme(0);card(0);font(0);words(0);effect(0);
+
+/* ---------- MORE PAGES ---------- */
+var FLOW=['R','M','Q','H','C','G','W','F','D',3],fi=-1,ENTER={},ht,hn=0,rn=0,qi=0,fc=0,wc=0;
+function mk(id,h){var s=document.createElement('section');s.className='stage';s.id='s'+id;s.innerHTML='<div class="card">'+h+'<button class="btn nx" style="margin-top:20px;display:none">Next 💗</button></div>';document.querySelector('main').appendChild(s);s.querySelector('.nx').onclick=flow}
+function showNx(id){$('s'+id).querySelector('.nx').style.display='inline-block'}
+function say(id,t){var b=$(id);b.textContent=t;b.style.animation='none';void b.offsetWidth;b.style.animation='pop .5s both'}
+function flow(){
+  clearInterval(ht);pk.classList.remove('open');
+  do{fi++}while(FLOW[fi]==='D'&&!START_DATE);
+  var p=FLOW[fi];
+  $('prog').style.display=p===3?'none':'block';
+  $('prog').textContent='Page '+(fi+1)+' / '+(FLOW.length-1-(START_DATE?0:1));
+  if(p===3)$('q').textContent=QUESTION;
+  go(p);sfx('open');pets(8);
+  if(ENTER[p])ENTER[p]();
+}
+
+mk('R','<p class="q">Reasons I love you 💗</p><button class="btn" id="rb">Tap for a reason</button><p class="bub" id="rt"></p><p id="rc" style="opacity:.7"></p>');
+$('rb').onclick=function(){say('rt',REASONS[rn%REASONS.length]);rn++;$('rc').textContent=Math.min(rn,REASONS.length)+' / '+REASONS.length;sfx('tap');pets(4);if(rn>=Math.min(4,REASONS.length))showNx('R');if(rn>=REASONS.length)$('rb').textContent='Again 💗'};
+
+var MOODS=[['😊','Yay! Keep smiling, your smile is my favorite thing 💗'],['🥰','Now I am blushing too 🥰 You deserve all the sweetness today.'],['😴','Rest, beautiful. Drink some water and go slowly today. I am proud of you 🌙'],['🥺','Come here, big virtual hug 🫂 You are not alone. I am right here with you.'],['😤','Deep breath, okay? Whatever it is, you can handle it, and I am on your side 💪💗']];
+mk('M','<p class="q">How are you feeling today?</p><div class="moods" id="mm"></div><p class="bub" id="mt"></p>');
+MOODS.forEach(function(m){var b=document.createElement('button');b.className='mood';b.textContent=m[0];b.setAttribute('aria-label','Mood '+m[0]);b.onclick=function(){say('mt',m[1]);sfx('tap');pets(5);showNx('M')};$('mm').appendChild(b)});
+
+var QUIZ=[{q:'Who is the cutest girl in the whole world?',o:['Me 🥰','Me 😌','Definitely me 💅'],r:'Correct! 🎉 Every answer was right.'},{q:'What do I want you to do today?',o:['Smile 😊','Drink water 💧','Eat something yummy 🍓'],r:'Correct! Please do all three for me 💗'},{q:'Who is on my mind every morning?',o:['You','Still you','Only you 💗'],r:'Correct! 100 points 🥳'}];
+mk('Q','<p class="q" id="qq"></p><div class="opt" id="qo"></div><p class="bub" id="qr"></p>');
+function showQ(){var q=QUIZ[qi];$('qq').textContent=q.q;$('qr').textContent='';$('qo').innerHTML='';q.o.forEach(function(t){var b=document.createElement('button');b.className='btn alt';b.textContent=t;b.onclick=function(){say('qr',q.r);sfx('tap');pets(5);$('qo').innerHTML='';setTimeout(function(){qi++;if(qi<QUIZ.length)showQ();else{$('qq').textContent='You got 100% 🏆';$('qr').textContent='Of course you did, you know me so well 💗';showNx('Q')}},1500)};$('qo').appendChild(b)})}
+ENTER.Q=function(){qi=0;showQ()};
+
+mk('H','<p class="q">Catch 10 hearts! 💗</p><p id="hc" style="font-weight:600">0 / 10</p><div class="ga" id="ga"></div>');
+function spawnH(){var b=document.createElement('button');b.className='gh';b.textContent=['💗','🩷','💖','💕'][Math.floor(Math.random()*4)];b.setAttribute('aria-label','heart');b.style.left=Math.random()*80+'%';b.style.animationDuration=(3.5+Math.random()*2)+'s';b.onclick=function(){b.remove();hn++;$('hc').textContent=hn+' / 10';sfx('tap');if(hn>=10){clearInterval(ht);$('ga').innerHTML='<p class="bub" style="padding-top:12vh">You caught every heart 🥹<br>(you already have mine 💗)</p>';showNx('H');pets(30)}};b.addEventListener('animationend',function(){b.remove()});$('ga').appendChild(b)}
+ENTER.H=function(){hn=0;$('hc').textContent='0 / 10';$('ga').innerHTML='';clearInterval(ht);ht=setInterval(spawnH,650);spawnH()};
+
+var PICKS=[['💌','A sweet kiss from me 😘'],['🌟','You are my lucky star'],['🍓','You are sweeter than strawberries'],['🫂','A giant hug for you, right now']];
+mk('C','<p class="q">Pick a card 🎴</p><div class="deck" id="dk"></div><p class="bub" id="dt"></p>');
+PICKS.forEach(function(p){var b=document.createElement('button');b.className='fc';b.textContent='🎴';b.setAttribute('aria-label','Card');b.onclick=function(){b.textContent=p[0];say('dt',p[1]);sfx('tap');pets(4);fc++;if(fc>=1)showNx('C')};$('dk').appendChild(b)});
+
+var COUPONS=['🎟️ Free hug coupon (valid forever)','🎟️ One sweet message whenever you need it','🎟️ I will always listen, anytime you want to talk','🎟️ One surprise snack from me, coming soon'];
+mk('G','<p class="q">A little gift for you 🎁</p><button class="gbox" id="gb" aria-label="Open the gift">🎁</button><p class="bub" id="gt">Tap the gift</p>');
+$('gb').onclick=function(){say('gt',COUPONS[Math.floor(Math.random()*COUPONS.length)]);sfx('open');pets(20);showNx('G')};
+
+var WISHES=['May you smile a lot today 😊','May good news find you 💌','May you eat something yummy 🍓','May you always feel loved 💗','May all your dreams come true ✨'];
+mk('W','<p class="q">Make a wish ⭐</p><div class="stars" id="sw"></div><p class="bub" id="wt">Tap a star</p>');
+WISHES.forEach(function(w){var b=document.createElement('button');b.className='st';b.textContent='⭐';b.setAttribute('aria-label','Star');b.onclick=function(){b.textContent='🌟';say('wt',w);sfx('tap');pets(4);wc++;if(wc>=3)showNx('W')};$('sw').appendChild(b)});
+
+var FORTUNES=['Something sweet is coming your way today 🍭','You will smile for no reason, and I will be the reason 😘','A very good day is waiting for you ☀️','Someone is thinking about you right now 💗','You are luckier than you know, because you are loved 🍀','Today you will do something amazing, as always 🌟'];
+mk('F','<p class="q">Today’s fortune 🥠</p><button class="gbox" id="fk" aria-label="Crack the cookie">🥠</button><p class="bub" id="ft">Tap the cookie</p>');
+$('fk').onclick=function(){say('ft',FORTUNES[Math.floor(Math.random()*FORTUNES.length)]);sfx('open');pets(12);showNx('F')};
+
+mk('D','<p class="q">Our days 💞</p><p id="dn" style="font-size:3.4rem;font-weight:600;color:var(--berry)"></p><p id="dl" class="bub"></p>');
+ENTER.D=function(){var d=Math.floor((Date.now()-new Date(START_DATE+'T00:00:00'))/864e5);$('dn').textContent=Math.max(d,0);$('dl').textContent=START_LABEL;showNx('D')};
+$('musicBtn').onclick=function(){pk.classList.toggle('open')};
+pick(0);
 
 var tries=0;
 function dodge(e){
@@ -261,6 +434,4 @@ function playSong(){
 }
 </script>
 </body>
-
-  
 </html>
